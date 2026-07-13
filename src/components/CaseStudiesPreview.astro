@@ -1,0 +1,37 @@
+---
+const samples = [
+  {
+    category: "Concept preview",
+    title: "ERP Operations Hub",
+    summary: "A representative education ERP concept focused on administration, communication, and operational visibility."
+  },
+  {
+    category: "Concept preview",
+    title: "Automation Workflow",
+    summary: "A representative automation concept showing how repetitive processes can become guided digital workflows."
+  }
+];
+---
+
+<section class="section case-preview">
+  <div class="container">
+    <div class="section-heading" data-reveal>
+      <p class="eyebrow">Case studies preview</p>
+      <h2>Selected solutions and delivery concepts.</h2>
+      <p>Explore representative solution concepts across ERP, automation, software, and digital operations.</p>
+    </div>
+    <div class="case-grid">
+      {samples.map((item, index) => (
+        <article data-reveal data-reveal-delay={String(index * 90)}>
+          <div class="case-visual">
+            <span></span>
+          </div>
+          <p class="meta">{item.category}</p>
+          <h3>{item.title}</h3>
+          <p>{item.summary}</p>
+          <a href="/contact/">Explore concept <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

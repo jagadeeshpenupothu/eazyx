@@ -1,0 +1,164 @@
+{
+  "page": {
+    "title": "EazyX Technologies",
+    "description": "Eazy Solutions for Every Problem. Your Digital Transformation Partner."
+  },
+  "hero": {
+    "enabled": true,
+    "eyebrow": "Your Digital Transformation Partner",
+    "title": "Eazy Solutions for Every Problem.",
+    "text": "EazyX Technologies delivers software, ERP, AI automation, messaging, analytics, marketing, cloud, IT, and support services for organizations ready to move faster.",
+    "backgroundImage": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=84",
+    "statisticsLabel": "Business value highlights",
+    "highlightsLabel": "Service highlights",
+    "buttons": [
+      {
+        "enabled": true,
+        "label": "Start a Project",
+        "href": "/contact/",
+        "style": "primary"
+      },
+      {
+        "enabled": true,
+        "label": "Explore Services",
+        "href": "/services/",
+        "style": "light"
+      }
+    ],
+    "controls": {
+      "enabled": true,
+      "ariaLabel": "Hero image controls",
+      "previousLabel": "Previous highlight",
+      "nextLabel": "Next highlight",
+      "previousText": "<",
+      "nextText": ">"
+    },
+    "highlights": [
+      {
+        "enabled": true,
+        "title": "Software Development",
+        "label": "Build",
+        "image": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1400&q=84",
+        "alt": "Software development workspace"
+      },
+      {
+        "enabled": true,
+        "title": "AI & Automation",
+        "label": "Automate",
+        "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=84",
+        "alt": "Technology automation hardware"
+      },
+      {
+        "enabled": true,
+        "title": "Data Analytics",
+        "label": "Decide",
+        "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=84",
+        "alt": "Analytics dashboard on a laptop"
+      }
+    ]
+  },
+  "about": {
+    "enabled": true,
+    "eyebrow": "Digital transformation partner",
+    "title": "Technology support for practical business progress.",
+    "text": "EazyX Technologies helps teams turn digital challenges into clear, useful systems through software development, automation, analytics, messaging, marketing, cloud, IT, and support services.",
+    "image": {
+      "src": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=82",
+      "alt": "Technology team collaborating in a modern office"
+    },
+    "buttons": [
+      {
+        "enabled": true,
+        "label": "About EazyX",
+        "href": "/about/",
+        "style": "primary"
+      }
+    ]
+  },
+  "features": {
+    "enabled": true,
+    "eyebrow": "Brand principles",
+    "title": "Trust. Innovate. Deliver.",
+    "text": "EazyX focuses on dependable execution, useful innovation, and results that fit each customer's real operating context."
+  },
+  "services": {
+    "enabled": true,
+    "eyebrow": "Core services",
+    "title": "Technology services for practical digital transformation",
+    "text": "From software and ERP to AI, analytics, messaging, marketing, cloud, IT, and maintenance, EazyX helps organizations move from problem to working solution.",
+    "limit": 8
+  },
+  "courses": {
+    "enabled": true,
+    "eyebrow": "Core services",
+    "title": "Technology services for practical digital transformation",
+    "text": "From software and ERP to AI, analytics, messaging, marketing, cloud, IT, and maintenance, EazyX helps organizations move from problem to working solution.",
+    "limit": 8
+  },
+  "statistics": {
+    "enabled": true
+  },
+  "customerGroups": {
+    "enabled": true,
+    "eyebrow": "Who we serve",
+    "title": "Digital support for every growth stage",
+    "items": [
+      { "enabled": true, "title": "Startups", "description": "Launch and improve digital products with focused execution." },
+      { "enabled": true, "title": "Schools & Colleges", "description": "Simplify administration and communication with education technology." },
+      { "enabled": true, "title": "SMEs", "description": "Modernize operations, marketing, analytics, and customer communication." },
+      { "enabled": true, "title": "Enterprises", "description": "Support scalable systems, automation, cloud, and maintenance needs." }
+    ]
+  },
+  "valueFramework": {
+    "enabled": true,
+    "eyebrow": "Value framework",
+    "title": "Smart Decisions. Simple Changes. Big Results.",
+    "items": [
+      { "enabled": true, "title": "Smart Decisions", "description": "Use clearer data and digital systems to decide with confidence." },
+      { "enabled": true, "title": "Simple Changes", "description": "Improve workflows through practical, manageable technology steps." },
+      { "enabled": true, "title": "Big Results", "description": "Turn focused improvements into visible business impact." }
+    ]
+  },
+  "staff": {
+    "enabled": false,
+    "eyebrow": "Customers",
+    "title": "Built for startups, schools, SMEs, and enterprises",
+    "text": "EazyX supports organizations that need practical digital systems and dependable technology execution.",
+    "limit": 3
+  },
+  "testimonials": {
+    "enabled": false,
+    "eyebrow": "Client voices",
+    "title": "Trusted by growing organizations",
+    "text": "A future testimonial section can highlight customer results and working relationships.",
+    "ariaLabel": "Testimonials"
+  },
+  "gallery": {
+    "enabled": false,
+    "eyebrow": "Work",
+    "title": "Digital work that supports real operations",
+    "text": "A future portfolio section can showcase products, platforms, dashboards, and client outcomes.",
+    "limit": 4
+  },
+  "events": {
+    "enabled": false,
+    "eyebrow": "Updates",
+    "title": "Technology updates and company news",
+    "text": "A future updates section can share launches, insights, and announcements.",
+    "limit": 2
+  },
+  "cta": {
+    "enabled": true,
+    "eyebrow": "Start the conversation",
+    "title": "One Partner. Endless Possibilities. Real Impact.",
+    "text": "Tell EazyX what you want to improve, automate, build, or grow. We will help shape the next practical step.",
+    "buttons": [
+      {
+        "enabled": true,
+        "label": "Contact EazyX",
+        "href": "/contact/",
+        "style": "light"
+      }
+    ]
+  }
+}

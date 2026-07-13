@@ -1,0 +1,56 @@
+{
+  "enabled": true,
+  "brand": {
+    "enabled": true,
+    "showTagline": true,
+    "summary": "EazyX Technologies delivers practical digital transformation services for startups, schools and colleges, SMEs, and enterprises.",
+    "cta": {
+      "enabled": true,
+      "text": "One Partner. Endless Possibilities. Real Impact.",
+      "label": "Start a Project",
+      "href": "/contact/"
+    }
+  },
+  "columns": [
+    {
+      "enabled": true,
+      "title": "Company",
+      "type": "navigation"
+    },
+    {
+      "enabled": true,
+      "title": "Services",
+      "type": "custom",
+      "links": [
+        { "enabled": true, "label": "Software Development", "href": "/services/software-development/" },
+        { "enabled": true, "label": "School & College ERP", "href": "/services/school-college-erp/" },
+        { "enabled": true, "label": "AI & Automation", "href": "/services/ai-automation/" },
+        { "enabled": true, "label": "WhatsApp & SMS Services", "href": "/services/whatsapp-sms-services/" },
+        { "enabled": true, "label": "Data Analytics", "href": "/services/data-analytics/" },
+        { "enabled": true, "label": "Digital Marketing", "href": "/services/digital-marketing/" },
+        { "enabled": true, "label": "Cloud & IT Services", "href": "/services/cloud-it-services/" },
+        { "enabled": true, "label": "Support & Maintenance", "href": "/services/support-maintenance/" }
+      ]
+    },
+    {
+      "enabled": true,
+      "title": "Contact",
+      "type": "contact",
+      "items": [
+        { "enabled": true, "field": "address" },
+        { "enabled": true, "field": "email" },
+        { "enabled": true, "field": "phone" }
+      ]
+    },
+    {
+      "enabled": true,
+      "title": "Follow",
+      "type": "social"
+    }
+  ],
+  "copyright": {
+    "enabled": true,
+    "prefix": "©",
+    "text": "EazyX Technologies. All rights reserved."
+  }
+}

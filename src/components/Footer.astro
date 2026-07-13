@@ -1,0 +1,80 @@
+---
+const { data, navigation = [], site } = Astro.props;
+const year = new Date().getFullYear();
+const siteName = site.companyName ?? site.schoolName;
+const visibleNavigation = navigation.filter((item) => item.enabled !== false);
+const visibleSocial = site.social?.filter((item) => item.enabled !== false && item.url) ?? [];
+const serviceColumn = data?.columns?.find((column) => column.type === "custom" && column.enabled !== false);
+const contactColumn = data?.columns?.find((column) => column.type === "contact" && column.enabled !== false);
+const getContactItem = (item) => {
+  const value = site[item.field];
+  if (!value) return null;
+  if (item.field === "email") return { href: `mailto:${value}`, label: value };
+  if (item.field === "phone") return { href: `tel:${value.replace(/[^\d+]/g, "")}`, label: value };
+  return { label: value };
+};
+const contactItems = contactColumn?.items
+  ?.filter((item) => item.enabled !== false)
+  .map(getContactItem)
+  .filter(Boolean) ?? [];
+const hasContactContent = contactItems.length > 0 || visibleSocial.length > 0;
+---
+
+{data?.enabled !== false && (
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-block">
+        <a class="brand footer-brand" href="/">
+          <span class="brand-mark">
+            {site.logo?.image ? <img src={site.logo.image} alt={site.logo.alt ?? siteName} /> : site.logo?.text}
+          </span>
+          <span class="brand-text">
+            <strong>{siteName}</strong>
+            <small>{site.tagline}</small>
+          </span>
+        </a>
+        {data?.brand?.summary && <p>{data.brand.summary}</p>}
+        {data?.brand?.cta?.text && <strong class="footer-statement">{data.brand.cta.text}</strong>}
+      </div>
+
+      <div>
+        <h2>Navigate</h2>
+        <ul>
+          {visibleNavigation.map((item) => (
+            <li><a href={item.href}>{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      {serviceColumn && (
+        <div>
+          <h2>{serviceColumn.title}</h2>
+          <ul>
+            {serviceColumn.links?.filter((item) => item.enabled !== false).map((item) => (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {hasContactContent && (
+        <div>
+          <h2>{contactColumn?.title ?? "Contact"}</h2>
+          <ul>
+            {contactItems.map((contact) => (
+              <li>{contact.href ? <a href={contact.href}>{contact.label}</a> : contact.label}</li>
+            ))}
+            {visibleSocial.map((item) => (
+              <li><a href={item.url}>{item.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+    {data?.copyright?.enabled !== false && (
+      <div class="container footer-bottom">
+        <p>{data?.copyright?.prefix ?? "©"} {year} {data?.copyright?.text ?? `${siteName}. All rights reserved.`}</p>
+      </div>
+    )}
+  </footer>
+)}

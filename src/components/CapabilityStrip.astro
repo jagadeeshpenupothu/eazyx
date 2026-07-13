@@ -1,0 +1,32 @@
+---
+const { data, items = [], home } = Astro.props;
+const itemList = Array.isArray(items) ? items : items.items ?? [];
+const visibleItems = itemList.filter((item) => item.enabled !== false);
+const customers = home?.customerGroups?.items?.filter((item) => item.enabled !== false).map((item) => item.title) ?? [];
+const customerText = customers.length > 0
+  ? `EazyX helps ${customers.join(", ")} adopt practical technology solutions that improve daily operations and long-term growth.`
+  : data?.text;
+---
+
+{data?.enabled !== false && visibleItems.length > 0 && (
+  <section class="capability-section" data-reveal>
+    <div class="container">
+      <div class="capability-intro">
+        <p class="eyebrow">{data.eyebrow}</p>
+        <h2>Technology solutions built for ambitious organizations.</h2>
+        <p>{customerText}</p>
+      </div>
+      <div class="principles-list">
+        {visibleItems.map((item, index) => (
+          <article data-reveal data-reveal-delay={String(index * 70)}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

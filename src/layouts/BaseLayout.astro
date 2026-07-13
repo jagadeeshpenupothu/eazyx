@@ -1,0 +1,147 @@
+---
+import Navbar from "@components/Navbar.astro";
+import Footer from "@components/Footer.astro";
+import site from "@data/site.json";
+import navigation from "@data/navigation.json";
+import footer from "@data/footer.json";
+import sections from "@data/sections.json";
+import theme from "@data/theme.json";
+import "@styles/global.css";
+
+const {
+  title = site.companyName ?? site.schoolName,
+  description = site.tagline
+} = Astro.props;
+
+const navigationItems = Array.isArray(navigation) ? navigation : navigation.items ?? [];
+const siteName = site.companyName ?? site.schoolName;
+const pageTitle = title === siteName ? title : `${title} | ${siteName}`;
+const c = theme.colors;
+const themeStyle = `
+  --ink: ${c.ink};
+  --muted: ${c.muted};
+  --line: ${c.line};
+  --paper: ${c.paper};
+  --soft: ${c.soft};
+  --primary: ${c.primary};
+  --primary-dark: ${c.primaryDark};
+  --primary-deep: ${c.primaryDeep};
+  --sky: ${c.secondary};
+  --amber: ${c.accent};
+  --coral: ${c.highlight};
+  --navbar-bg: ${c.navbarBackground};
+  --navbar-text: ${c.navbarText};
+  --footer-bg: ${c.footerBackground};
+  --footer-text: ${c.footerText};
+  --button-primary-text: ${c.buttonPrimaryText};
+  --button-light-bg: ${c.buttonLightBackground};
+  --button-light-text: ${c.buttonLightText};
+  --hero-overlay-start: ${theme.heroOverlay.start};
+  --hero-overlay-middle: ${theme.heroOverlay.middle};
+  --hero-overlay-end: ${theme.heroOverlay.end};
+  --hero-overlay-bottom: ${theme.heroOverlay.bottom};
+  --shadow: ${theme.shadows.default};
+  --shadow-strong: ${theme.shadows.strong};
+  --shadow-card: ${theme.shadows.card};
+  --radius: ${theme.layout.radius};
+  --container: ${theme.layout.container};
+`;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href={site.favicon} />
+    <title>{pageTitle}</title>
+    <script is:inline>
+      document.documentElement.classList.replace("no-js", "js");
+    </script>
+  </head>
+  <body style={themeStyle}>
+    <div class="site-ambient" aria-hidden="true">
+      <span class="ambient-grid"></span>
+      <span class="ambient-glow"></span>
+    </div>
+    <a class="skip-link" href="#main">{site.labels.skipLink}</a>
+    {sections.navbar?.enabled !== false && <Navbar site={site} navigation={navigationItems} />}
+    <main id="main">
+      <slot />
+    </main>
+    {sections.footer?.enabled !== false && <Footer data={footer} site={site} navigation={navigationItems} />}
+    <script is:inline>
+      (() => {
+        if (window.__eazyxPageInitialized) return;
+        window.__eazyxPageInitialized = true;
+
+        const header = document.querySelector("[data-site-header]");
+        let scrollFrame = 0;
+        const updateHeader = () => {
+          scrollFrame = 0;
+          header?.classList.toggle("is-scrolled", window.scrollY > 24);
+        };
+        const requestHeaderUpdate = () => {
+          if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeader);
+        };
+        updateHeader();
+        window.addEventListener("scroll", requestHeaderUpdate, { passive: true });
+
+        let revealObserver;
+        const revealItems = Array.from(document.querySelectorAll("[data-reveal]"));
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduceMotion && "IntersectionObserver" in window) {
+          let remaining = revealItems.length;
+          revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+                remaining -= 1;
+              }
+            });
+            if (remaining <= 0) revealObserver.disconnect();
+          }, { threshold: 0.16 });
+          revealItems.forEach((item) => {
+            const delay = item.getAttribute("data-reveal-delay");
+            if (delay) item.style.transitionDelay = `${delay}ms`;
+            revealObserver.observe(item);
+          });
+        } else {
+          revealItems.forEach((item) => item.classList.add("is-visible"));
+        }
+
+        window.addEventListener("pagehide", () => {
+          window.removeEventListener("scroll", requestHeaderUpdate);
+          if (scrollFrame) cancelAnimationFrame(scrollFrame);
+          revealObserver?.disconnect();
+        }, { once: true });
+
+        const identityHash = /(?:invite_token|confirmation_token|recovery_token|email_change_token)=/.test(window.location.hash);
+        if (identityHash) {
+          const script = document.createElement("script");
+          script.src = "https://identity.netlify.com/v1/netlify-identity-widget.js";
+          script.async = true;
+          script.onload = () => {
+            if (window.netlifyIdentity) {
+              window.netlifyIdentity.on("init", (user) => {
+                if (!user) {
+                  window.netlifyIdentity.on("login", () => {
+                    document.location.href = "/admin/";
+                  });
+                }
+              });
+              window.netlifyIdentity.init();
+            }
+          };
+          document.head.appendChild(script);
+        }
+      })();
+    </script>
+  </body>
+</html>

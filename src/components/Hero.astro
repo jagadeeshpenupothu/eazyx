@@ -1,0 +1,53 @@
+---
+const { data, site } = Astro.props;
+const buttons = data?.buttons?.filter((button) => button.enabled !== false) ?? [];
+const headline = data?.title ?? "";
+const words = headline.split(" ");
+const emphasis = words.slice(0, 2).join(" ");
+const rest = words.slice(2).join(" ");
+const supportingCopy = "Software, automation, AI, cloud, analytics, and digital solutions designed to help organizations move faster and grow smarter.";
+---
+
+{data?.enabled !== false && (
+  <section class="hero hero-minimal">
+    <div class="hero-space-field" aria-hidden="true">
+      <span class="hero-atmosphere"></span>
+      <span class="star-layer star-layer-one"></span>
+      <span class="star-layer star-layer-two"></span>
+      <span class="shooting-star shooting-star-one"></span>
+      <span class="shooting-star shooting-star-two"></span>
+      <span class="shooting-star shooting-star-three"></span>
+      <span class="shooting-star shooting-star-four"></span>
+    </div>
+    <div class="container hero-inner">
+      {data.eyebrow && (
+        <p class="status-pill" data-reveal>
+          <span></span>
+          Technology built to move businesses forward
+        </p>
+      )}
+
+      {headline && (
+        <h1 data-reveal data-reveal-delay="80">
+          <span class="headline-emphasis text-gradient">{emphasis}</span>
+          {rest && <span class="headline-rest">{rest}</span>}
+        </h1>
+      )}
+
+      <p class="hero-text" data-reveal data-reveal-delay="150">
+        {site?.positioning ? `${site.positioning} ${supportingCopy}` : data.text}
+      </p>
+
+      {buttons.length > 0 && (
+        <div class="button-row hero-actions" data-reveal data-reveal-delay="220">
+          {buttons.map((button) => (
+            <a class={`button button-${button.style ?? "primary"}`} href={button.href}>
+              {button.label}
+              {button.style !== "primary" && <span aria-hidden="true">→</span>}
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+)}

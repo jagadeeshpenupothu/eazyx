@@ -1,0 +1,24 @@
+---
+const { data } = Astro.props;
+const items = data?.items?.filter((item) => item.enabled !== false) ?? [];
+---
+
+{data?.enabled !== false && items.length > 0 && (
+  <section class="section process-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+        {data.title && <h2>{data.title}</h2>}
+      </div>
+      <div class="process-line" data-reveal>
+        {items.map((item, index) => (
+          <article>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

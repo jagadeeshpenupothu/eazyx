@@ -1,0 +1,40 @@
+{
+  "page": {
+    "title": "Contact",
+    "description": "Contact EazyX Technologies to discuss software, ERP, automation, analytics, marketing, cloud, IT, or support needs."
+  },
+  "hero": {
+    "enabled": true,
+    "eyebrow": "Contact",
+    "title": "Tell us what you want to build, improve, automate, or grow.",
+    "text": "EazyX Technologies helps startups, schools and colleges, SMEs, and enterprises turn digital problems into practical next steps."
+  },
+  "contact": {
+    "enabled": true,
+    "officeTitle": "EazyX Technologies",
+    "showAddress": true,
+    "showEmail": true,
+    "showPhone": true,
+    "showHours": true
+  },
+  "form": {
+    "enabled": true,
+    "action": "#",
+    "method": "post",
+    "submitLabel": "Send Message",
+    "fields": [
+      { "enabled": true, "label": "Name", "name": "name", "type": "text", "autocomplete": "name", "required": true },
+      { "enabled": true, "label": "Email", "name": "email", "type": "email", "autocomplete": "email", "required": true },
+      {
+        "enabled": true,
+        "label": "Service interest",
+        "name": "service",
+        "type": "select",
+        "options": ["Software Development", "School & College ERP", "AI & Automation", "WhatsApp & SMS Services", "Data Analytics", "Digital Marketing", "Cloud & IT Services", "Support & Maintenance"],
+        "required": false
+      },
+      { "enabled": true, "label": "Message", "name": "message", "type": "textarea", "rows": 5, "required": true }
+    ],
+    "ctaText": "One Partner. Endless Possibilities. Real Impact."
+  }
+}

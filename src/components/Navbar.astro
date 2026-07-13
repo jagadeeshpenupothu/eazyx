@@ -1,0 +1,31 @@
+---
+const { site, navigation = [] } = Astro.props;
+const visibleNavigation = navigation.filter((item) => item.enabled !== false);
+const siteName = site.companyName ?? site.schoolName;
+---
+
+<header class="site-header" data-site-header>
+  <div class="container nav-shell">
+    <a class="brand" href="/" aria-label={`${siteName} home`}>
+      <span class="brand-mark">
+        {site.logo?.image ? <img src={site.logo.image} alt={site.logo.alt ?? siteName} /> : site.logo?.text}
+      </span>
+      <span>{site.shortName ?? siteName}</span>
+    </a>
+
+    <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label={site.labels?.toggleNavigation} />
+    <label class="nav-button" for="nav-toggle" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </label>
+
+    <nav class="nav-links" aria-label={site.labels?.mainNavigation}>
+      {visibleNavigation.map((item) => (
+        <a href={item.href}>{item.label}</a>
+      ))}
+    </nav>
+
+    <a class="nav-cta" href="/contact/">Start a Project</a>
+  </div>
+</header>

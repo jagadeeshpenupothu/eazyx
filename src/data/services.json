@@ -1,0 +1,109 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "enabled": true,
+      "featured": true,
+      "order": 1,
+      "title": "Software Development",
+      "slug": "software-development",
+      "level": "Core Service",
+      "icon": "software",
+      "description": "Custom websites, applications, and digital platforms designed around real business needs.",
+      "shortDescription": "Custom websites, applications, and digital platforms designed around real business needs.",
+      "ctaLabel": "Discuss a Project",
+      "ctaUrl": "/contact/"
+    },
+    {
+      "enabled": true,
+      "featured": true,
+      "order": 2,
+      "title": "School & College ERP",
+      "slug": "school-college-erp",
+      "level": "Education Technology",
+      "icon": "erp",
+      "description": "ERP systems for schools and colleges to simplify administration, communication, and daily operations.",
+      "shortDescription": "ERP systems for schools and colleges to simplify administration, communication, and daily operations.",
+      "ctaLabel": "Explore ERP",
+      "ctaUrl": "/contact/"
+    },
+    {
+      "enabled": true,
+      "featured": true,
+      "order": 3,
+      "title": "AI & Automation",
+      "slug": "ai-automation",
+      "level": "Intelligent Workflows",
+      "icon": "automation",
+      "description": "AI-enabled tools and automation workflows that reduce manual work and improve response speed.",
+      "shortDescription": "AI-enabled tools and automation workflows that reduce manual work and improve response speed.",
+      "ctaLabel": "Plan Automation",
+      "ctaUrl": "/contact/"
+    },
+    {
+      "enabled": true,
+      "featured": false,
+      "order": 4,
+      "title": "WhatsApp & SMS Services",
+      "slug": "whatsapp-sms-services",
+      "level": "Messaging",
+      "icon": "messaging",
+      "description": "Customer communication services for alerts, updates, campaigns, and operational messaging.",
+      "shortDescription": "Customer communication services for alerts, updates, campaigns, and operational messaging.",
+      "ctaLabel": "Start Messaging",
+      "ctaUrl": "/contact/"
+    },
+    {
+      "enabled": true,
+      "featured": false,
+      "order": 5,
+      "title": "Data Analytics",
+      "slug": "data-analytics",
+      "level": "Insights",
+      "icon": "analytics",
+      "description": "Dashboards and analytics foundations that help teams understand performance and make smarter decisions.",
+      "shortDescription": "Dashboards and analytics foundations that help teams understand performance and make smarter decisions.",
+      "ctaLabel": "Use Your Data",
+      "ctaUrl": "/contact/"
+    },
+    {
+      "enabled": true,
+      "featured": false,
+      "order": 6,
+      "title": "Digital Marketing",
+      "slug": "digital-marketing",
+      "level": "Growth",
+      "icon": "marketing",
+      "description": "Digital marketing support for visibility, lead generation, campaigns, and online growth.",
+      "shortDescription": "Digital marketing support for visibility, lead generation, campaigns, and online growth.",
+      "ctaLabel": "Grow Online",
+      "ctaUrl": "/contact/"
+    },
+    {
+      "enabled": true,
+      "featured": false,
+      "order": 7,
+      "title": "Cloud & IT Services",
+      "slug": "cloud-it-services",
+      "level": "Infrastructure",
+      "icon": "cloud",
+      "description": "Cloud and IT support for reliable systems, secure operations, and scalable digital infrastructure.",
+      "shortDescription": "Cloud and IT support for reliable systems, secure operations, and scalable digital infrastructure.",
+      "ctaLabel": "Improve IT",
+      "ctaUrl": "/contact/"
+    },
+    {
+      "enabled": true,
+      "featured": false,
+      "order": 8,
+      "title": "Support & Maintenance",
+      "slug": "support-maintenance",
+      "level": "Ongoing Care",
+      "icon": "support",
+      "description": "Maintenance and support services that keep websites, applications, and systems running smoothly.",
+      "shortDescription": "Maintenance and support services that keep websites, applications, and systems running smoothly.",
+      "ctaLabel": "Get Support",
+      "ctaUrl": "/contact/"
+    }
+  ]
+}

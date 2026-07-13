@@ -1,0 +1,32 @@
+{
+  "companyName": "EazyX Technologies",
+  "shortName": "EazyX",
+  "schoolName": "EazyX Technologies",
+  "tagline": "Eazy Solutions for Every Problem.",
+  "positioning": "Your Digital Transformation Partner.",
+  "description": "EazyX Technologies helps startups, schools and colleges, SMEs, and enterprises solve digital challenges through practical technology services.",
+  "defaultSeoTitle": "EazyX Technologies | Your Digital Transformation Partner",
+  "defaultSeoDescription": "EazyX Technologies provides software development, ERP, AI automation, messaging, analytics, digital marketing, cloud, IT, and support services.",
+  "logo": {
+    "text": "EX",
+    "image": "",
+    "alt": "EazyX Technologies logo"
+  },
+  "favicon": "/favicon.svg",
+  "labels": {
+    "skipLink": "Skip to content",
+    "toggleNavigation": "Toggle navigation",
+    "mainNavigation": "Main navigation",
+    "schoolStatistics": "Business value highlights",
+    "valueHighlights": "Business value highlights"
+  },
+  "email": "",
+  "phone": "",
+  "address": "",
+  "hours": "",
+  "social": [
+    { "enabled": false, "label": "LinkedIn", "url": "", "icon": "linkedin" },
+    { "enabled": false, "label": "Facebook", "url": "", "icon": "facebook" },
+    { "enabled": false, "label": "Instagram", "url": "", "icon": "instagram" }
+  ]
+}

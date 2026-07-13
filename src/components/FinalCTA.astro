@@ -1,0 +1,20 @@
+---
+const { data } = Astro.props;
+const buttons = data?.buttons?.filter((button) => button.enabled !== false) ?? [];
+---
+
+{data?.enabled !== false && (
+  <section class="section final-cta">
+    <div class="container final-cta-panel" data-reveal>
+      {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+      {data.title && <h2>{data.title}</h2>}
+      {data.text && <p>{data.text}</p>}
+      <div class="button-row">
+        <a class="button button-primary" href="/contact/">Start a Project</a>
+        {buttons.map((button) => (
+          <a class={`button button-${button.style ?? "light"}`} href={button.href}>{button.label}</a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "items": [
+    { "enabled": true, "value": "Smart", "label": "Decisions" },
+    { "enabled": true, "value": "Simple", "label": "Changes" },
+    { "enabled": true, "value": "Big", "label": "Results" },
+    { "enabled": true, "value": "Real", "label": "Impact" }
+  ]
+}

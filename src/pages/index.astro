@@ -1,0 +1,27 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Hero from "@components/Hero.astro";
+import CapabilityStrip from "@components/CapabilityStrip.astro";
+import ServicesConstellation from "@components/ServicesConstellation.astro";
+import TransformationSection from "@components/TransformationSection.astro";
+import ProcessTimeline from "@components/ProcessTimeline.astro";
+import TechShowcase from "@components/TechShowcase.astro";
+import CaseStudiesPreview from "@components/CaseStudiesPreview.astro";
+import FinalCTA from "@components/FinalCTA.astro";
+import home from "@data/home.json";
+import site from "@data/site.json";
+import sections from "@data/sections.json";
+import services from "@data/services.json";
+import features from "@data/features.json";
+---
+
+<BaseLayout title={home.page.title} description={home.page.description}>
+  {sections.hero?.enabled !== false && home.hero.enabled !== false && <Hero data={home.hero} site={site} />}
+  {sections.courses?.enabled !== false && home.services.enabled !== false && <ServicesConstellation data={home.services} services={services} />}
+  {sections.features?.enabled !== false && home.features.enabled !== false && <CapabilityStrip data={home.features} items={features} home={home} />}
+  {sections.about?.enabled !== false && home.about.enabled !== false && <TransformationSection data={home.about} customers={home.customerGroups} />}
+  {home.valueFramework?.enabled !== false && <ProcessTimeline data={home.valueFramework} />}
+  <TechShowcase />
+  <CaseStudiesPreview />
+  {sections.cta?.enabled !== false && home.cta.enabled !== false && <FinalCTA data={home.cta} />}
+</BaseLayout>

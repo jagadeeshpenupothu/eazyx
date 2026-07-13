@@ -1,0 +1,32 @@
+---
+const { data, customers } = Astro.props;
+const buttons = data?.buttons?.filter((button) => button.enabled !== false) ?? [];
+const groups = customers?.items?.filter((item) => item.enabled !== false) ?? [];
+---
+
+{data?.enabled !== false && (
+  <section class="section transformation-section">
+    <div class="container transformation-grid">
+      <div class="editorial-copy" data-reveal>
+        {data.eyebrow && <p class="eyebrow">{data.eyebrow}</p>}
+        {data.title && <h2>{data.title}</h2>}
+        {data.text && <p>{data.text}</p>}
+        {buttons.length > 0 && (
+          <div class="button-row">
+            {buttons.map((button) => (
+              <a class={`button button-${button.style ?? "primary"}`} href={button.href}>{button.label}</a>
+            ))}
+          </div>
+        )}
+      </div>
+      <div class="customer-orbit" data-reveal data-reveal-delay="120">
+        {groups.map((group, index) => (
+          <article class={`customer-node customer-node-${index + 1}`}>
+            <strong>{group.title}</strong>
+            <span>{group.description}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}

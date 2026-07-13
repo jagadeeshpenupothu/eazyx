@@ -1,0 +1,38 @@
+---
+const { data, services = [] } = Astro.props;
+const serviceList = Array.isArray(services) ? services : services.items ?? [];
+const visibleServices = serviceList
+  .filter((service) => service.enabled !== false)
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+const featuredIndex = visibleServices.findIndex((service) => service.featured);
+---
+
+{data?.enabled !== false && (
+  <section class="section services-section" id="services">
+    <div class="container">
+      <div class="services-showcase" data-reveal>
+        <div class="services-header">
+          <p class="eyebrow">Core services</p>
+          <h2>Technology expertise for every stage of growth.</h2>
+        </div>
+
+        <div class="services-card-grid">
+          {visibleServices.map((service, index) => (
+            <a class={`service-card${index === featuredIndex ? " service-card-featured" : ""}`} href={service.ctaUrl ?? "/contact/"} data-reveal data-reveal-delay={String(index * 35)}>
+              <span class="service-card-top">
+                <span class="service-icon" aria-hidden="true">
+                  <span>{String(service.order ?? index + 1).padStart(2, "0")}</span>
+                </span>
+                <span class="service-arrow" aria-hidden="true">↗</span>
+              </span>
+              {index === featuredIndex && <span class="service-badge">Primary capability</span>}
+              <strong>{service.title}</strong>
+              <span>{service.shortDescription ?? service.description}</span>
+              <span class="service-action">Explore service <span aria-hidden="true">→</span></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+)}

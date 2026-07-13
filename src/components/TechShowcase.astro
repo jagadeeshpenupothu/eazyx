@@ -1,0 +1,31 @@
+---
+const capabilities = [
+  "Software",
+  "AI",
+  "Automation",
+  "Analytics",
+  "Cloud",
+  "Communication Systems"
+];
+---
+
+<section class="section tech-showcase">
+  <div class="container tech-grid">
+    <div data-reveal>
+      <p class="eyebrow">Capability system</p>
+      <h2>Connected technology for faster execution.</h2>
+      <p>
+        EazyX brings core digital capabilities into one practical delivery model, helping teams connect systems, automate workflows, understand data, and communicate better.
+      </p>
+    </div>
+    <div class="capability-matrix" data-reveal data-reveal-delay="120">
+      {capabilities.map((capability, index) => (
+        <span style={`--i: ${index}`}>
+          <small>{String(index + 1).padStart(2, "0")}</small>
+          {capability}
+        </span>
+      ))}
+      <div class="matrix-core">Digital<br />Engine</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,543 @@
+backend:
+  name: git-gateway
+  branch: main
+
+publish_mode: editorial_workflow
+
+local_backend: true
+
+media_folder: public/assets/uploads
+public_folder: /assets/uploads
+
+site_url: https://glowing-haupia-962bbf.netlify.app
+display_url: https://glowing-haupia-962bbf.netlify.app
+
+logo_url: /favicon.svg
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+editor:
+  preview: false
+
+collections:
+  - name: site_settings
+    label: Site Settings
+    files:
+      - name: site
+        label: Company Identity, Contact, SEO, Social
+        file: src/data/site.json
+        format: json
+        fields:
+          - { label: Company Name, name: companyName, widget: string }
+          - { label: Short Name, name: shortName, widget: string }
+          - { label: Compatibility Site Name, name: schoolName, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Positioning Statement, name: positioning, widget: string }
+          - { label: Company Description, name: description, widget: text }
+          - { label: Default SEO Title, name: defaultSeoTitle, widget: string }
+          - { label: Default SEO Description, name: defaultSeoDescription, widget: text }
+          - label: Logo
+            name: logo
+            widget: object
+            fields:
+              - { label: Text Mark, name: text, widget: string, required: false }
+              - { label: Logo Image, name: image, widget: image, allow_multiple: false, required: false }
+              - { label: Alt Text, name: alt, widget: string, required: false }
+          - { label: Favicon, name: favicon, widget: image, allow_multiple: false, required: false }
+          - label: Accessibility Labels
+            name: labels
+            widget: object
+            fields:
+              - { label: Skip Link, name: skipLink, widget: string }
+              - { label: Toggle Navigation, name: toggleNavigation, widget: string }
+              - { label: Main Navigation, name: mainNavigation, widget: string }
+              - { label: Value Highlights, name: schoolStatistics, widget: string }
+              - { label: Value Highlights Alias, name: valueHighlights, widget: string, required: false }
+          - { label: Email, name: email, widget: string, required: false }
+          - { label: Phone, name: phone, widget: string, required: false }
+          - { label: Address, name: address, widget: text, required: false }
+          - { label: Hours, name: hours, widget: string, required: false }
+          - label: Social Links
+            name: social
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Show Link, name: enabled, widget: boolean, default: true }
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string, required: false }
+              - { label: Icon, name: icon, widget: string, required: false }
+
+  - name: navigation
+    label: Navigation
+    files:
+      - name: navigation
+        label: Primary Navigation
+        file: src/data/navigation.json
+        format: json
+        fields:
+          - label: Links
+            name: items
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Show Link, name: enabled, widget: boolean, default: true }
+              - { label: Label, name: label, widget: string }
+              - { label: Link, name: href, widget: string }
+              - { label: Icon, name: icon, widget: string, required: false }
+
+  - name: footer
+    label: Footer
+    files:
+      - name: footer
+        label: Footer
+        file: src/data/footer.json
+        format: json
+        fields:
+          - { label: Show Footer, name: enabled, widget: boolean, default: true }
+          - label: Brand
+            name: brand
+            widget: object
+            fields:
+              - { label: Show Brand, name: enabled, widget: boolean, default: true }
+              - { label: Show Tagline, name: showTagline, widget: boolean, default: true }
+              - { label: Company Summary, name: summary, widget: text, required: false }
+              - label: Footer CTA
+                name: cta
+                widget: object
+                fields:
+                  - { label: Show CTA, name: enabled, widget: boolean, default: true }
+                  - { label: Text, name: text, widget: string, required: false }
+                  - { label: Label, name: label, widget: string, required: false }
+                  - { label: Link, name: href, widget: string, required: false }
+          - label: Columns
+            name: columns
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Show Column, name: enabled, widget: boolean, default: true }
+              - { label: Title, name: title, widget: string }
+              - { label: Type, name: type, widget: select, options: [navigation, contact, social, custom] }
+              - label: Contact Items
+                name: items
+                widget: list
+                required: false
+                summary: "{{fields.field}}"
+                fields:
+                  - { label: Show Item, name: enabled, widget: boolean, default: true }
+                  - { label: Site Field, name: field, widget: select, options: [address, email, phone, hours] }
+              - label: Custom Links
+                name: links
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Show Link, name: enabled, widget: boolean, default: true }
+                  - { label: Label, name: label, widget: string }
+                  - { label: Link, name: href, widget: string }
+          - label: Copyright
+            name: copyright
+            widget: object
+            fields:
+              - { label: Show Copyright, name: enabled, widget: boolean, default: true }
+              - { label: Prefix, name: prefix, widget: string, required: false }
+              - { label: Text, name: text, widget: string }
+
+  - name: homepage
+    label: Homepage
+    files:
+      - name: home
+        label: Homepage
+        file: src/data/home.json
+        format: json
+        fields:
+          - label: Page Meta
+            name: page
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+          - label: Hero
+            name: hero
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - { label: Background Image, name: backgroundImage, widget: image, allow_multiple: false, required: false }
+              - { label: Statistics Label, name: statisticsLabel, widget: string, required: false }
+              - { label: Highlights Label, name: highlightsLabel, widget: string, required: false }
+              - label: Buttons
+                name: buttons
+                widget: list
+                summary: "{{fields.label}}"
+                fields: &button_fields
+                  - { label: Show Button, name: enabled, widget: boolean, default: true }
+                  - { label: Label, name: label, widget: string }
+                  - { label: Link, name: href, widget: string }
+                  - { label: Style, name: style, widget: select, options: [primary, light] }
+              - label: Slider Controls
+                name: controls
+                widget: object
+                fields:
+                  - { label: Show Controls, name: enabled, widget: boolean, default: true }
+                  - { label: Aria Label, name: ariaLabel, widget: string }
+                  - { label: Previous Label, name: previousLabel, widget: string }
+                  - { label: Next Label, name: nextLabel, widget: string }
+                  - { label: Previous Icon/Text, name: previousText, widget: string }
+                  - { label: Next Icon/Text, name: nextText, widget: string }
+              - label: Highlights
+                name: highlights
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Show Highlight, name: enabled, widget: boolean, default: true }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Label, name: label, widget: string, required: false }
+                  - { label: Image, name: image, widget: image, allow_multiple: false, required: false }
+                  - { label: Alt Text, name: alt, widget: string, required: false }
+          - label: Positioning Introduction
+            name: about
+            widget: object
+            fields: &image_text_section_fields
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Image
+                name: image
+                widget: object
+                required: false
+                fields:
+                  - { label: Image, name: src, widget: image, allow_multiple: false, required: false }
+                  - { label: Alt Text, name: alt, widget: string, required: false }
+              - label: Buttons
+                name: buttons
+                widget: list
+                required: false
+                summary: "{{fields.label}}"
+                fields: *button_fields
+          - label: Brand Principles Intro
+            name: features
+            widget: object
+            fields: &intro_section_fields
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+          - label: Core Services Intro
+            name: courses
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Item Limit, name: limit, widget: number, value_type: int, min: 1, required: false }
+          - label: Future Services Model
+            name: services
+            widget: object
+            required: false
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Item Limit, name: limit, widget: number, value_type: int, min: 1, required: false }
+          - label: Target Customer Groups
+            name: customerGroups
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - label: Groups
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Show Group, name: enabled, widget: boolean, default: true }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+          - label: Value Framework
+            name: valueFramework
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - label: Values
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Show Value, name: enabled, widget: boolean, default: true }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+          - label: Statistics
+            name: statistics
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+          - label: Legacy Staff Section
+            name: staff
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: false }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Item Limit, name: limit, widget: number, value_type: int, min: 1, required: false }
+          - label: Testimonials Intro
+            name: testimonials
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: false }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Aria Label, name: ariaLabel, widget: string, required: false }
+          - label: Legacy Gallery Section
+            name: gallery
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: false }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Item Limit, name: limit, widget: number, value_type: int, min: 1, required: false }
+          - label: Legacy Events Section
+            name: events
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: false }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text, required: false }
+              - { label: Item Limit, name: limit, widget: number, value_type: int, min: 1, required: false }
+          - label: Final CTA
+            name: cta
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Eyebrow, name: eyebrow, widget: string, required: false }
+              - { label: Title, name: title, widget: string }
+              - { label: Text, name: text, widget: text }
+              - label: Buttons
+                name: buttons
+                widget: list
+                summary: "{{fields.label}}"
+                fields: *button_fields
+
+  - name: services
+    label: Services
+    files:
+      - name: services
+        label: Core Services
+        file: src/data/services.json
+        format: json
+        fields:
+          - { label: Show Services, name: enabled, widget: boolean, default: true }
+          - label: Services
+            name: items
+            widget: list
+            summary: "{{fields.order}}. {{fields.title}}"
+            fields:
+              - { label: Show Service, name: enabled, widget: boolean, default: true }
+              - { label: Featured, name: featured, widget: boolean, default: false }
+              - { label: Display Order, name: order, widget: number, value_type: int, min: 1 }
+              - { label: Title, name: title, widget: string }
+              - { label: Slug, name: slug, widget: string }
+              - { label: Category Label, name: level, widget: string, required: false }
+              - { label: Icon, name: icon, widget: string, required: false }
+              - { label: Description, name: description, widget: text }
+              - { label: Short Description, name: shortDescription, widget: text, required: false }
+              - { label: CTA Label, name: ctaLabel, widget: string }
+              - { label: CTA URL, name: ctaUrl, widget: string }
+              - { label: Image, name: image, widget: image, allow_multiple: false, required: false }
+              - { label: Alt Text, name: alt, widget: string, required: false }
+      - name: legacy_services_route_text
+        label: Legacy Services Route Text
+        file: src/data/pages.json
+        format: json
+        fields:
+          - label: Legacy Courses Route Used As Services
+            name: courses
+            widget: object
+            fields:
+              - label: Page Meta
+                name: page
+                widget: object
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+              - label: Hero
+                name: hero
+                widget: object
+                fields: *intro_section_fields
+              - label: Section Intro
+                name: courses
+                widget: object
+                fields: *intro_section_fields
+              - label: CTA
+                name: cta
+                widget: object
+                fields:
+                  - { label: Show Section, name: enabled, widget: boolean, default: true }
+
+  - name: contact
+    label: Contact
+    files:
+      - name: contact
+        label: Contact Page
+        file: src/data/contact.json
+        format: json
+        fields:
+          - label: Page Meta
+            name: page
+            widget: object
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+          - label: Hero
+            name: hero
+            widget: object
+            fields: *intro_section_fields
+          - label: Contact Details Display
+            name: contact
+            widget: object
+            fields:
+              - { label: Show Section, name: enabled, widget: boolean, default: true }
+              - { label: Office Title, name: officeTitle, widget: string }
+              - { label: Show Address, name: showAddress, widget: boolean, default: true }
+              - { label: Show Email, name: showEmail, widget: boolean, default: true }
+              - { label: Show Phone, name: showPhone, widget: boolean, default: true }
+              - { label: Show Hours, name: showHours, widget: boolean, default: true }
+          - label: Form
+            name: form
+            widget: object
+            fields:
+              - { label: Show Form, name: enabled, widget: boolean, default: true }
+              - { label: Action URL, name: action, widget: string }
+              - { label: Method, name: method, widget: select, options: [post, get] }
+              - { label: Submit Label, name: submitLabel, widget: string }
+              - label: Fields
+                name: fields
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Show Field, name: enabled, widget: boolean, default: true }
+                  - { label: Label, name: label, widget: string }
+                  - { label: Name, name: name, widget: string }
+                  - { label: Type, name: type, widget: select, options: [text, email, tel, select, textarea] }
+                  - { label: Autocomplete, name: autocomplete, widget: string, required: false }
+                  - { label: Required, name: required, widget: boolean, default: false }
+                  - { label: Rows, name: rows, widget: number, value_type: int, required: false }
+                  - { label: Options, name: options, widget: list, required: false, field: { label: Option, name: option, widget: string } }
+              - { label: CTA Text, name: ctaText, widget: string, required: false }
+
+  - name: theme
+    label: Theme
+    files:
+      - name: theme
+        label: Colors, Layout, Shadows
+        file: src/data/theme.json
+        format: json
+        fields:
+          - label: Colors
+            name: colors
+            widget: object
+            fields:
+              - { label: Text, name: ink, widget: color }
+              - { label: Muted Text, name: muted, widget: color }
+              - { label: Lines, name: line, widget: color }
+              - { label: Paper, name: paper, widget: color }
+              - { label: Soft Background, name: soft, widget: color }
+              - { label: Primary, name: primary, widget: color }
+              - { label: Primary Dark, name: primaryDark, widget: color }
+              - { label: Primary Deep, name: primaryDeep, widget: color }
+              - { label: Secondary, name: secondary, widget: color }
+              - { label: Accent, name: accent, widget: color }
+              - { label: Highlight, name: highlight, widget: color }
+              - { label: Navbar Background, name: navbarBackground, widget: color }
+              - { label: Navbar Text, name: navbarText, widget: color }
+              - { label: Footer Background, name: footerBackground, widget: color }
+              - { label: Footer Text, name: footerText, widget: string }
+              - { label: Button Primary Text, name: buttonPrimaryText, widget: color }
+              - { label: Button Light Background, name: buttonLightBackground, widget: color }
+              - { label: Button Light Text, name: buttonLightText, widget: color }
+          - label: Layout
+            name: layout
+            widget: object
+            fields:
+              - { label: Border Radius, name: radius, widget: string }
+              - { label: Container Width, name: container, widget: string }
+          - label: Shadows
+            name: shadows
+            widget: object
+            fields:
+              - { label: Default Shadow, name: default, widget: string }
+              - { label: Strong Shadow, name: strong, widget: string }
+              - { label: Card Shadow, name: card, widget: string }
+          - label: Hero Overlay
+            name: heroOverlay
+            widget: object
+            fields:
+              - { label: Start, name: start, widget: string }
+              - { label: Middle, name: middle, widget: string }
+              - { label: End, name: end, widget: string }
+              - { label: Bottom, name: bottom, widget: string }
+
+  - name: sections
+    label: Section Visibility & Value Cards
+    files:
+      - name: visibility
+        label: Global Section Visibility
+        file: src/data/sections.json
+        format: json
+        fields:
+          - { label: Navbar, name: navbar, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Hero, name: hero, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: About, name: about, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Brand Principles, name: features, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Services, name: courses, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Gallery Legacy, name: gallery, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Events Legacy, name: events, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Staff Legacy, name: staff, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Testimonials, name: testimonials, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Value Highlights, name: statistics, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: CTA, name: cta, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Contact, name: contact, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+          - { label: Footer, name: footer, widget: object, fields: [{ label: Show Section, name: enabled, widget: boolean, default: true }] }
+      - name: brand_principles
+        label: Brand Principle Cards
+        file: src/data/features.json
+        format: json
+        fields:
+          - { label: Show Principle Cards, name: enabled, widget: boolean, default: true }
+          - label: Principles
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Show Principle, name: enabled, widget: boolean, default: true }
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Icon, name: icon, widget: string, required: false }
+      - name: value_highlights
+        label: Value Highlight Cards
+        file: src/data/stats.json
+        format: json
+        fields:
+          - { label: Show Value Highlights, name: enabled, widget: boolean, default: true }
+          - label: Highlights
+            name: items
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { label: Show Highlight, name: enabled, widget: boolean, default: true }
+              - { label: Value, name: value, widget: string }
+              - { label: Label, name: label, widget: string }

@@ -1,0 +1,37 @@
+{
+  "colors": {
+    "ink": "#071526",
+    "muted": "#5f6f84",
+    "line": "#d7e1ee",
+    "paper": "#ffffff",
+    "soft": "#f4f8fc",
+    "primary": "#0a66ff",
+    "primaryDark": "#0647b8",
+    "primaryDeep": "#06172f",
+    "secondary": "#1ec8ff",
+    "accent": "#38d9a9",
+    "highlight": "#ffb020",
+    "navbarBackground": "#ffffff",
+    "navbarText": "#26364a",
+    "footerBackground": "#06172f",
+    "footerText": "rgba(255, 255, 255, 0.76)",
+    "buttonPrimaryText": "#ffffff",
+    "buttonLightBackground": "#ffffff",
+    "buttonLightText": "#06172f"
+  },
+  "layout": {
+    "radius": "8px",
+    "container": "1160px"
+  },
+  "shadows": {
+    "default": "0 18px 50px rgba(10, 102, 255, 0.14)",
+    "strong": "0 28px 80px rgba(6, 23, 47, 0.3)",
+    "card": "0 10px 30px rgba(7, 21, 38, 0.08)"
+  },
+  "heroOverlay": {
+    "start": "rgba(6, 23, 47, 0.96)",
+    "middle": "rgba(6, 71, 184, 0.74)",
+    "end": "rgba(10, 102, 255, 0.22)",
+    "bottom": "rgba(6, 23, 47, 0.78)"
+  }
+}

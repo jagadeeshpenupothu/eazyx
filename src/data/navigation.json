@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "enabled": true,
+      "label": "Home",
+      "href": "/",
+      "icon": ""
+    },
+    {
+      "enabled": true,
+      "label": "About",
+      "href": "/about/",
+      "icon": ""
+    },
+    {
+      "enabled": true,
+      "label": "Services",
+      "href": "/services/",
+      "icon": ""
+    },
+    {
+      "enabled": true,
+      "label": "Case Studies",
+      "href": "/case-studies/",
+      "icon": ""
+    },
+    {
+      "enabled": true,
+      "label": "Contact",
+      "href": "/contact/",
+      "icon": ""
+    }
+  ]
+}

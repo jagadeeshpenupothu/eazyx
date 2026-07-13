@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "items": [
+    {
+      "enabled": true,
+      "title": "Trust",
+      "description": "Reliable technology partnerships built around clarity and accountability.",
+      "icon": "spark"
+    },
+    {
+      "enabled": true,
+      "title": "Innovate",
+      "description": "Practical modern solutions designed around real business challenges.",
+      "icon": "campus"
+    },
+    {
+      "enabled": true,
+      "title": "Deliver",
+      "description": "Focused execution that turns technology into measurable outcomes.",
+      "icon": "growth"
+    }
+  ]
+}

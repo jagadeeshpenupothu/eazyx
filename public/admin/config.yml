@@ -9,8 +9,8 @@ local_backend: true
 media_folder: public/assets/uploads
 public_folder: /assets/uploads
 
-site_url: https://glowing-haupia-962bbf.netlify.app
-display_url: https://glowing-haupia-962bbf.netlify.app
+site_url: https://eazyx.netlify.app/
+display_url: https://eazyx.netlify.app/
 
 logo_url: /favicon.svg
 
